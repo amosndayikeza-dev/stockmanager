@@ -1,0 +1,1234 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261123153502
+Username: DESKTOP-FGMB4FO\PC
+RunAs User: DESKTOP-FGMB4FO\PC
+Configuration Name: 
+Machine: DESKTOP-FGMB4FO (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Process ID: 9784
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\STOCKMANAGER_AUDIT.txt
+PS A:\StockManager> Write-Host "`n========================================" -ForegroundColor Cyan
+
+========================================
+PS A:\StockManager> Write-Host "       STOCKMANAGER - AUDIT COMPLET"
+       STOCKMANAGER - AUDIT COMPLET
+PS A:\StockManager> Write-Host "========================================`n" -ForegroundColor Cyan
+========================================
+PS A:\StockManager> # 1. Environnement
+PS A:\StockManager> Write-Host "`n[1] ENVIRONNEMENT" -ForegroundColor Yellow
+
+[1] ENVIRONNEMENT
+PS A:\StockManager> node -v
+
+PS A:\StockManager> npm -v
+
+PS A:\StockManager> npx expo --version
+
+PS A:\StockManager> # 2. Structure du projet
+PS A:\StockManager> Write-Host "`n[2] STRUCTURE DU PROJET" -ForegroundColor Yellow
+
+[2] STRUCTURE DU PROJET
+PS A:\StockManager> Get-ChildItem -Force | Select-Object Name, Mode
+
+Name                   Mode
+----                   ----
+.claude                d-----
+.expo                  d-----
+.git                   d--h--
+.vscode                d-----
+assets                 d-----
+node_modules           d-----
+src                    d-----
+.gitignore             -a----
+AGENTS.md              -a----
+app.json               -a----
+App.tsx                -a----
+babel.config.js        -a----
+CLAUDE.md              -a----
+global.css             -a----
+index.ts               -a----
+LICENSE                -a----
+metro.config.js        -a----
+nativewind-env.d.ts    -a----
+package-lock.json      -a----
+package.json           -a----
+STOCKMANAGER_AUDIT.txt -a----
+tailwind.config.js     -a----
+tsconfig.json          -a----
+
+
+PS A:\StockManager> Write-Host "`n--- SRC ---"
+
+--- SRC ---
+PS A:\StockManager> if (Test-Path ".\src") {
+    tree /F /A .\src
+} else {
+    Write-Host "Dossier src introuvable"
+}
+
+PS A:\StockManager> # 3. Fichiers de configuration
+PS A:\StockManager> Write-Host "`n[3] CONFIGURATION" -ForegroundColor Yellow
+
+[3] CONFIGURATION
+PS A:\StockManager> $configFiles = @(
+    "package.json",
+    "app.json",
+    "app.config.js",
+    "app.config.ts",
+    "babel.config.js",
+    "metro.config.js",
+    "tailwind.config.js",
+    "tailwind.config.ts",
+    "tsconfig.json",
+    "global.css",
+    "nativewind-env.d.ts",
+    "index.ts",
+    "App.tsx"
+)
+PS A:\StockManager> foreach ($file in $configFiles) {
+    if (Test-Path $file) {
+        Write-Host "`n--- $file ---" -ForegroundColor Green
+        Get-Content $file -Raw
+    }
+}
+
+--- package.json ---
+{
+  "name": "stockmanager",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.8",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-navigation/bottom-tabs": "^7.22.0",
+    "@react-navigation/native": "^7.5.2",
+    "@react-navigation/native-stack": "^7.21.1",
+    "expo": "~58.0.26",
+    "expo-image-picker": "~58.0.10",
+    "expo-status-bar": "~58.0.5",
+    "lucide-react-native": "^1.78.0",
+    "nativewind": "^4.2.7",
+    "react": "19.3.0",
+    "react-hook-form": "^7.92.0",
+    "react-native": "0.88.1",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1",
+    "react-native-svg": "15.16.0",
+    "react-native-worklets": "0.13.0",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.0",
+    "babel-preset-expo": "^58.0.26",
+    "eslint": "^10.15.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.5.14",
+    "tailwindcss": "^3.4.19",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web"
+  },
+  "private": true
+}
+
+--- app.json ---
+{
+  "expo": {
+    "name": "StockManager",
+    "slug": "StockManager",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    }
+  }
+}
+
+--- babel.config.js ---
+module.exports = function (api) {
+  api.cache(true);
+
+  return {
+    presets: [
+      ["babel-preset-expo", {
+        jsxImportSource: "nativewind",
+      }],
+      "nativewind/babel",
+    ],
+  };
+};
+
+--- metro.config.js ---
+const { getDefaultConfig } = require("expo/metro-config");
+const { withNativeWind } = require("nativewind/metro");
+
+const config = getDefaultConfig(__dirname);
+
+module.exports = withNativeWind(config, {
+  input: "./global.css",
+});
+
+--- tailwind.config.js ---
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    "./App.tsx",
+    "./src/**/*.{js,jsx,ts,tsx}",
+  ],
+  presets: [require("nativewind/preset")],
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          forest: "#14532D",
+          emerald: "#059669",
+          light: "#D1FAE5",
+        },
+        background: "#F8FAF5",
+      },
+    },
+  },
+  plugins: [],
+};
+
+--- tsconfig.json ---
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true
+  }
+}
+
+--- global.css ---
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+--- nativewind-env.d.ts ---
+/// <reference types="nativewind/types" />
+
+--- index.ts ---
+import { registerRootComponent } from 'expo';
+
+import App from './App';
+
+// registerRootComponent calls AppRegistry.registerComponent('main', () => App);
+// It also ensures that whether you load the app in Expo Go or in a native build,
+// the environment is set up appropriately
+registerRootComponent(App);
+
+--- App.tsx ---
+
+import './global.css';
+
+import { StatusBar } from 'expo-status-bar';
+import { Text, View, Pressable } from 'react-native';
+
+export default function App() {
+  return (
+    <View className="flex-1 bg-background items-center justify-center px-6">
+
+      <View className="w-full rounded-2xl bg-white p-6 shadow-lg">
+
+        <Text className="text-3xl font-bold text-brand-forest">
+          StockManager
+        </Text>
+
+        <Text className="mt-2 text-base text-gray-500">
+          Gestion intelligente de stock
+        </Text>
+
+        <View className="mt-8 rounded-xl bg-brand-light p-4">
+          <Text className="text-lg font-semibold text-brand-forest">
+            NativeWind fonctionne !
+          </Text>
+
+          <Text className="mt-1 text-sm text-brand-forest">
+            Notre configuration est prÃªte pour les interfaces
+            de StockManager.
+          </Text>
+        </View>
+
+        <Pressable className="mt-6 items-center rounded-xl bg-brand-emerald p-4">
+          <Text className="font-bold text-white">
+            Commencer
+          </Text>
+        </Pressable>
+
+      </View>
+
+      <StatusBar style="dark" />
+
+    </View>
+  );
+}
+PS A:\StockManager> # 4. Dépendances
+PS A:\StockManager> Write-Host "`n[4] DEPENDANCES INSTALLEES" -ForegroundColor Yellow
+
+[4] DEPENDANCES INSTALLEES
+PS A:\StockManager> npm ls --depth=0 2>&1
+
+PS A:\StockManager> # 5. Vérification des packages importants
+PS A:\StockManager> Write-Host "`n[5] PACKAGES IMPORTANTS" -ForegroundColor Yellow
+
+[5] PACKAGES IMPORTANTS
+PS A:\StockManager> $packages = @(
+    "expo",
+    "react",
+    "react-native",
+    "nativewind",
+    "tailwindcss",
+    "expo-font",
+    "@expo/vector-icons",
+    "expo-router",
+    "@react-navigation/native",
+    "@react-navigation/native-stack",
+    "@react-navigation/bottom-tabs",
+    "zustand",
+    "react-hook-form",
+    "zod",
+    "@hookform/resolvers",
+    "typescript",
+    "lucide-react-native",
+    "react-native-reanimated",
+    "react-native-safe-area-context",
+    "react-native-screens",
+    "@react-native-async-storage/async-storage"
+)
+PS A:\StockManager> foreach ($package in $packages) {
+    $packageFile = ".\node_modules\$package\package.json"
+
+    if (Test-Path $packageFile) {
+        $data = Get-Content $packageFile -Raw | ConvertFrom-Json
+        Write-Host "[INSTALLE] $package : $($data.version)" -ForegroundColor Green
+    } else {
+        Write-Host "[ABSENT]   $package" -ForegroundColor Red
+    }
+}
+[INSTALLE] expo : 58.0.26
+[INSTALLE] react : 19.3.0
+[INSTALLE] react-native : 0.88.1
+[INSTALLE] nativewind : 4.2.7
+[INSTALLE] tailwindcss : 3.4.19
+[INSTALLE] expo-font : 58.0.12
+[ABSENT]   @expo/vector-icons
+[ABSENT]   expo-router
+[INSTALLE] @react-navigation/native : 7.5.2
+[INSTALLE] @react-navigation/native-stack : 7.21.1
+[INSTALLE] @react-navigation/bottom-tabs : 7.22.0
+[INSTALLE] zustand : 5.1.0
+[INSTALLE] react-hook-form : 7.92.0
+[INSTALLE] zod : 4.6.7
+[INSTALLE] @hookform/resolvers : 7.0.8
+[INSTALLE] typescript : 6.0.3
+[INSTALLE] lucide-react-native : 1.78.0
+[INSTALLE] react-native-reanimated : 4.7.1
+[INSTALLE] react-native-safe-area-context : 5.11.1
+[INSTALLE] react-native-screens : 4.30.1
+[INSTALLE] @react-native-async-storage/async-storage : 2.2.0
+PS A:\StockManager> # 6. Fichiers de polices
+PS A:\StockManager> Write-Host "`n[6] POLICES" -ForegroundColor Yellow
+
+[6] POLICES
+PS A:\StockManager> Get-ChildItem -Path . -Recurse -File -ErrorAction SilentlyContinue |
+Where-Object {
+    $_.Extension -match "\.(ttf|otf|woff|woff2)$" -and
+    $_.FullName -notmatch "node_modules|\.git"
+} |
+Select-Object FullName
+PS A:\StockManager> # 7. Références à Inter et aux fonts
+PS A:\StockManager> Write-Host "`n[7] CHARGEMENT DES POLICES DANS LE CODE" -ForegroundColor Yellow
+
+[7] CHARGEMENT DES POLICES DANS LE CODE
+PS A:\StockManager> Get-ChildItem -Path . -Recurse -File -Include *.tsx,*.ts,*.js,*.jsx |
+Where-Object { $_.FullName -notmatch "node_modules|\.git" } |
+Select-String -Pattern "useFonts|Font\.loadAsync|fontFamily|Inter|SplashScreen" |
+Select-Object Path, LineNumber, Line
+
+Path                                                                LineNumber Line
+----                                                                ---------- ----
+A:\StockManager\src\components\ui\AppButton.tsx                             14 interface AppButtonProps {
+A:\StockManager\src\components\ui\AppButton.tsx                             26     //desactive les interactions
+A:\StockManager\src\components\ui\AppCard.tsx                               19 interface AppCardProps extends ViewProps {
+A:\StockManager\src\components\ui\AppInput.tsx                              24 interface AppInputProps extends Omit<TextInputProps, 'style'> {
+A:\StockManager\src\components\ui\AppInput.tsx                             136             fontFamily: 'Inter',
+A:\StockManager\src\components\ui\AppText.tsx                               12 interface AppTextProps extends TextProps{
+A:\StockManager\src\components\ui\AppText.tsx                               43  * - La police Inter
+A:\StockManager\src\components\ui\AppText.tsx                               59                     fontFamily: 'Inter',
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                 40 interface StockAlert {
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx         36  * Cette interface pourra ensuite être déplacée
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx         39 interface Product {
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        469     fontFamily: 'Inter',
+A:\StockManager\App.tsx                                                     27             Notre configuration est prête pour les interfaces
+
+
+PS A:\StockManager> # 8. Navigation
+PS A:\StockManager> Write-Host "`n[8] NAVIGATION" -ForegroundColor Yellow
+
+[8] NAVIGATION
+PS A:\StockManager> Get-ChildItem -Path .\src -Recurse -File -Include *.tsx,*.ts -ErrorAction SilentlyContinue |
+Select-String -Pattern "NavigationContainer|createNativeStackNavigator|createBottomTabNavigator|Stack\.Navigator|Tabs\.|Slot|Stack\.Screen" |
+Select-Object Path, LineNumber, Line
+PS A:\StockManager> # 9. Design System
+PS A:\StockManager> Write-Host "`n[9] DESIGN SYSTEM" -ForegroundColor Yellow
+
+[9] DESIGN SYSTEM
+PS A:\StockManager> Get-ChildItem -Path .\src -Recurse -File -Include *.ts,*.tsx -ErrorAction SilentlyContinue |
+Where-Object { $_.FullName -match "constants|theme|design|tokens" } |
+Select-Object FullName
+
+FullName
+--------
+A:\StockManager\src\theme\colors.ts
+A:\StockManager\src\theme\index.ts
+A:\StockManager\src\theme\radius.ts
+A:\StockManager\src\theme\spacing.ts
+A:\StockManager\src\theme\typography.ts
+
+
+PS A:\StockManager> Get-ChildItem -Path .\src -Recurse -File -Include *.ts,*.tsx -ErrorAction SilentlyContinue |
+Select-String -Pattern "colors|typography|spacing|fontSize|borderRadius|shadows" |
+Select-Object Path, LineNumber, Line
+
+Path                                                                LineNumber Line
+----                                                                ---------- ----
+A:\StockManager\src\components\ui\AppButton.tsx                              3 import { colors } from "../../theme";
+A:\StockManager\src\components\ui\AppButton.tsx                             60         backgroundColor: colors.secondary,
+A:\StockManager\src\components\ui\AppButton.tsx                             61         borderColor: colors.secondary,
+A:\StockManager\src\components\ui\AppButton.tsx                             65         backgroundColor: colors.surface,
+A:\StockManager\src\components\ui\AppButton.tsx                             66         borderColor: colors.border,
+A:\StockManager\src\components\ui\AppButton.tsx                             70         backgroundColor: colors.danger,
+A:\StockManager\src\components\ui\AppButton.tsx                             71         borderColor: colors.danger,
+A:\StockManager\src\components\ui\AppButton.tsx                            111             ? colors.primary
+A:\StockManager\src\components\ui\AppButton.tsx                            115         borderRadius: radius.md,
+A:\StockManager\src\components\ui\AppButton.tsx                            127             color={colors[currentVariant.textColor]}
+A:\StockManager\src\components\ui\AppCard.tsx                               10 import { colors } from '../../theme/colors';
+A:\StockManager\src\components\ui\AppCard.tsx                               11 import { spacing } from '../../theme/spacing';
+A:\StockManager\src\components\ui\AppCard.tsx                               25   padding?: keyof typeof spacing;
+A:\StockManager\src\components\ui\AppCard.tsx                               61       backgroundColor: colors.surface,
+A:\StockManager\src\components\ui\AppCard.tsx                               63       borderColor: colors.border,
+A:\StockManager\src\components\ui\AppCard.tsx                               64       shadowColor: colors.primary,
+A:\StockManager\src\components\ui\AppCard.tsx                               75       backgroundColor: colors.surface,
+A:\StockManager\src\components\ui\AppCard.tsx                               77       borderColor: colors.border,
+A:\StockManager\src\components\ui\AppCard.tsx                               81       backgroundColor: colors.background,
+A:\StockManager\src\components\ui\AppCard.tsx                               91           padding: spacing[padding],
+A:\StockManager\src\components\ui\AppCard.tsx                               92           borderRadius: radius.lg,
+A:\StockManager\src\components\ui\AppInput.tsx                              13 import { colors } from '../../theme/colors';
+A:\StockManager\src\components\ui\AppInput.tsx                              15 import { spacing } from '../../theme/spacing';
+A:\StockManager\src\components\ui\AppInput.tsx                              74   placeholderTextColor = colors.textSecondary,
+A:\StockManager\src\components\ui\AppInput.tsx                              91     ? colors.danger
+A:\StockManager\src\components\ui\AppInput.tsx                              93       ? colors.secondary
+A:\StockManager\src\components\ui\AppInput.tsx                              94       : colors.border;
+A:\StockManager\src\components\ui\AppInput.tsx                             101           gap: spacing.sm,
+A:\StockManager\src\components\ui\AppInput.tsx                             129             backgroundColor: colors.surface,
+A:\StockManager\src\components\ui\AppInput.tsx                             132             borderRadius: 10,
+A:\StockManager\src\components\ui\AppInput.tsx                             133             paddingHorizontal: spacing.md,
+A:\StockManager\src\components\ui\AppInput.tsx                             134             color: colors.text,
+A:\StockManager\src\components\ui\AppInput.tsx                             135             fontSize: 14,
+A:\StockManager\src\components\ui\AppText.tsx                                3 import { colors, TypographyName } from '../../theme';
+A:\StockManager\src\components\ui\AppText.tsx                                4 import { typography } from '../../theme';
+A:\StockManager\src\components\ui\AppText.tsx                               14     //style typography predefini
+A:\StockManager\src\components\ui\AppText.tsx                               15     variant?: TypographyName;
+A:\StockManager\src\components\ui\AppText.tsx                               20     color?: keyof typeof colors;
+A:\StockManager\src\components\ui\AppText.tsx                               41  * - La typographie définie dans theme/typography.ts
+A:\StockManager\src\components\ui\AppText.tsx                               42  * - Les couleurs définies dans theme/colors.ts
+A:\StockManager\src\components\ui\AppText.tsx                               58                     ...typography[variant],
+A:\StockManager\src\components\ui\AppText.tsx                               60                     color: colors[color],
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                 28 import { colors } from '../../../theme/colors';
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                 29 import { spacing } from '../../../theme/spacing';
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                131     ? colors.danger
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                132     : colors.warning;
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                135     ? colors.dangerBackground
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                136     : colors.warningBackground;
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                198               color={colors.textInverse}
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                325               color={colors.primary}
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                339                 <XCircle size={17} color={colors.danger} />
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                349                   color={colors.warning}
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                365                   color={colors.textInverse}
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                421             <View style={{ height: spacing.md }} />
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                428                   color={colors.success}
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                458     backgroundColor: colors.background,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                463     paddingHorizontal: spacing.lg,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                464     paddingTop: spacing.md,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                471     marginBottom: spacing.lg,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                477     borderRadius: radius.md,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                478     backgroundColor: colors.lightGreen,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                484     gap: spacing.md,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                490     gap: spacing.md,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                502     gap: spacing.sm,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                507     gap: spacing.sm,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                508     marginVertical: spacing.lg,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                513     paddingHorizontal: spacing.md,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                514     borderRadius: radius.full,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                516     borderColor: colors.border,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                517     backgroundColor: colors.surface,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                523     backgroundColor: colors.lightGreen,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                524     borderColor: colors.primary,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                528     paddingBottom: spacing['4xl'],
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                532     gap: spacing.md,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                538     gap: spacing.sm,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                544     borderRadius: radius.md,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                555     paddingHorizontal: spacing.sm,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                557     borderRadius: radius.full,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                565     borderTopColor: colors.border,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                566     paddingTop: spacing.md,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                572     paddingVertical: spacing['5xl'],
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                573     gap: spacing.md,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                579     borderRadius: radius.full,
+A:\StockManager\src\features\alerts\screens\AlertScreen.tsx                580     backgroundColor: colors.successBackground,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx          25 import { colors } from '../../../theme/colors';
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx          26 import { spacing } from '../../../theme/spacing';
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx          42     color: colors.primary,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx          43     background: colors.lightGreen,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx          51     color: colors.secondary,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx          52     background: colors.lightGreen,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx          60     color: colors.warning,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx          61     background: colors.warningBackground,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx          69     color: colors.danger,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx          70     background: colors.dangerBackground,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         165               ? colors.successBackground
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         167                 ? colors.dangerBackground
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         168                 : colors.warningBackground,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         173           <ArrowDownRight size={19} color={colors.success} />
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         177             color={isDanger ? colors.danger : colors.warning}
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         243             <RefreshCw size={14} color={colors.success} />
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         258             <Plus size={19} color={colors.textInverse} />
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         288               <TrendingUp size={15} color={colors.success} />
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         355               <ChevronRight size={16} color={colors.primary} />
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         382     backgroundColor: colors.background,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         386     padding: spacing.lg,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         387     paddingBottom: spacing['4xl'],
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         388     gap: spacing.lg,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         395     gap: spacing.sm,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         402     backgroundColor: colors.successBackground,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         403     paddingHorizontal: spacing.sm,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         405     borderRadius: radius.full,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         411     gap: spacing.sm,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         415     gap: spacing.md,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         427     gap: spacing.md,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         433     gap: spacing.sm,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         444     borderRadius: radius.md,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         460     marginTop: spacing.lg,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         461     gap: spacing.sm,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         473     backgroundColor: colors.lightGreen,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         479     backgroundColor: colors.secondary,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         485     marginTop: spacing.sm,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         496     gap: spacing.sm,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         497     paddingVertical: spacing.sm,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         503     borderRadius: radius.full,
+A:\StockManager\src\features\dashboard\screens\DashboardScreen.tsx         515     backgroundColor: colors.border,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx         29 import { colors } from '../../../theme/colors';
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx         30 import { spacing } from '../../../theme/spacing';
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        118       color: colors.danger,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        119       background: colors.dangerBackground,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        126       color: colors.warning,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        127       background: colors.warningBackground,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        133     color: colors.success,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        134     background: colors.successBackground,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        162             <Package size={27} color={colors.secondary} />
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        296             <ScanLine size={22} color={colors.primary} />
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        302           <Search size={20} color={colors.textSecondary} />
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        308             placeholderTextColor={colors.textSecondary}
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        315             color={colors.primary}
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        367             <View style={{ height: spacing.md }} />
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        372                 <Package size={30} color={colors.secondary} />
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        411               <Plus size={19} color={colors.textInverse} />
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        429     backgroundColor: colors.background,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        434     paddingHorizontal: spacing.lg,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        435     paddingTop: spacing.md,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        442     marginBottom: spacing.lg,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        448     borderRadius: radius.md,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        449     backgroundColor: colors.lightGreen,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        458     gap: spacing.sm,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        459     paddingHorizontal: spacing.md,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        460     backgroundColor: colors.surface,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        462     borderColor: colors.border,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        463     borderRadius: radius.md,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        468     color: colors.text,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        470     fontSize: 14,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        475     gap: spacing.sm,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        476     paddingVertical: spacing.lg,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        481     paddingHorizontal: spacing.md,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        482     borderRadius: radius.full,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        484     borderColor: colors.border,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        485     backgroundColor: colors.surface,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        491     backgroundColor: colors.lightGreen,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        492     borderColor: colors.primary,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        498     marginBottom: spacing.md,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        502     paddingBottom: spacing.md,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        506     gap: spacing.md,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        512     gap: spacing.sm,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        518     backgroundColor: colors.lightGreen,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        519     borderRadius: radius.md,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        530     paddingHorizontal: spacing.sm,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        532     borderRadius: radius.full,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        540     borderTopColor: colors.border,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        541     paddingTop: spacing.md,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        547     gap: spacing.md,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        548     paddingVertical: spacing['4xl'],
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        554     borderRadius: radius.full,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        555     backgroundColor: colors.lightGreen,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        561     paddingTop: spacing.md,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        562     paddingBottom: spacing.md,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        563     backgroundColor: colors.background,
+A:\StockManager\src\features\products\screens\ProductListScreen.tsx        569     gap: spacing.sm,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx             35 import { colors } from '../../../theme/colors';
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx             36 import { spacing } from '../../../theme/spacing';
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx             75           color={danger ? colors.danger : colors.primary}
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx             97         color={colors.textSecondary}
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            125         <Icon size={20} color={colors.primary} />
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            142           false: colors.border,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            143           true: colors.secondary,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            145         thumbColor={colors.surface}
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            228               <User size={30} color={colors.primary} />
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            371           <LogOut size={19} color={colors.danger} />
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            382             color={colors.textSecondary}
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            400     backgroundColor: colors.background,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            404     padding: spacing.lg,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            405     paddingBottom: spacing['4xl'],
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            406     gap: spacing.lg,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            410     gap: spacing.xs,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            414     marginBottom: spacing.xs,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            420     gap: spacing.md,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            426     borderRadius: radius.full,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            427     backgroundColor: colors.lightGreen,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            438     gap: spacing.sm,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            445     gap: spacing.md,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            446     paddingHorizontal: spacing.sm,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            447     paddingVertical: spacing.sm,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            457     borderRadius: radius.md,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            458     backgroundColor: colors.lightGreen,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            464     backgroundColor: colors.dangerBackground,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            474     backgroundColor: colors.border,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            475     marginHorizontal: spacing.sm,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            483     gap: spacing.sm,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            484     borderRadius: radius.md,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            486     borderColor: colors.dangerBackground,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            487     backgroundColor: colors.surface,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            494     gap: spacing.xs,
+A:\StockManager\src\features\settings\screens\SettingScreen.tsx            495     paddingTop: spacing.md,
+A:\StockManager\src\theme\colors.ts                                          2 export const colors = {
+A:\StockManager\src\theme\colors.ts                                         33 export type ColorName = keyof typeof colors;
+A:\StockManager\src\theme\index.ts                                           2 export { colors } from './colors';
+A:\StockManager\src\theme\index.ts                                           3 export type { ColorName } from './colors';
+A:\StockManager\src\theme\index.ts                                           5 export { spacing } from './spacing';
+A:\StockManager\src\theme\index.ts                                           6 export type { SpacingName } from './spacing';
+A:\StockManager\src\theme\index.ts                                          11 export { typography } from './typography';
+A:\StockManager\src\theme\index.ts                                          12 export type { TypographyName } from './typography';
+A:\StockManager\src\theme\spacing.ts                                         2 export const spacing = {
+A:\StockManager\src\theme\spacing.ts                                        15 export type SpacingName = keyof typeof spacing;
+A:\StockManager\src\theme\typography.ts                                      2 export const typography = {
+A:\StockManager\src\theme\typography.ts                                      5     fontSize: 28,
+A:\StockManager\src\theme\typography.ts                                      8     letterSpacing: -0.56,
+A:\StockManager\src\theme\typography.ts                                     11     fontSize: 22,
+A:\StockManager\src\theme\typography.ts                                     14     letterSpacing: -0.33,
+A:\StockManager\src\theme\typography.ts                                     17     fontSize: 18,
+A:\StockManager\src\theme\typography.ts                                     20     letterSpacing: -0.18,
+A:\StockManager\src\theme\typography.ts                                     25     fontSize: 16,
+A:\StockManager\src\theme\typography.ts                                     28     letterSpacing: -0.08,
+A:\StockManager\src\theme\typography.ts                                     31     fontSize: 14,
+A:\StockManager\src\theme\typography.ts                                     34     letterSpacing: 0,
+A:\StockManager\src\theme\typography.ts                                     39     fontSize: 16,
+A:\StockManager\src\theme\typography.ts                                     42     letterSpacing: 0,
+A:\StockManager\src\theme\typography.ts                                     45     fontSize: 14,
+A:\StockManager\src\theme\typography.ts                                     48     letterSpacing: 0,
+A:\StockManager\src\theme\typography.ts                                     51     fontSize: 13,
+A:\StockManager\src\theme\typography.ts                                     54     letterSpacing: 0.065,
+A:\StockManager\src\theme\typography.ts                                     59     fontSize: 14,
+A:\StockManager\src\theme\typography.ts                                     62     letterSpacing: 0.14,
+A:\StockManager\src\theme\typography.ts                                     65     fontSize: 12,
+A:\StockManager\src\theme\typography.ts                                     68     letterSpacing: 0.24,
+A:\StockManager\src\theme\typography.ts                                     71     fontSize: 11,
+A:\StockManager\src\theme\typography.ts                                     74     letterSpacing: 0.33,
+A:\StockManager\src\theme\typography.ts                                     78 export type TypographyName = keyof typeof typography;
+
+
+PS A:\StockManager> # 10. Composants UI
+PS A:\StockManager> Write-Host "`n[10] COMPOSANTS UI" -ForegroundColor Yellow
+
+[10] COMPOSANTS UI
+PS A:\StockManager> $uiFiles = @(
+    "src/components/ui/AppText.tsx",
+    "src/components/ui/AppButton.tsx",
+    "src/components/ui/AppCard.tsx",
+    "src/components/ui/AppInput.tsx",
+    "src/components/ui/index.tsx"
+)
+PS A:\StockManager> foreach ($file in $uiFiles) {
+    if (Test-Path $file) {
+        Write-Host "`n--- $file ---" -ForegroundColor Green
+        Get-Content $file -Raw
+    } else {
+        Write-Host "[ABSENT] $file" -ForegroundColor Red
+    }
+}
+
+--- src/components/ui/AppText.tsx ---
+import React from 'react';
+import { Text, TextProps, StyleProp, TextStyle, } from 'react-native';
+import { colors, TypographyName } from '../../theme';
+import { typography } from '../../theme';
+
+/**
+ * AppTextProps
+ *
+ * Props personnalisÃ©es de notre composant de texte.
+ */
+
+interface AppTextProps extends TextProps{
+
+    //style typography predefini
+    variant?: TypographyName;
+
+    /**
+   * Couleur du texte provenant de notre Design System.
+   */
+    color?: keyof typeof colors;
+
+    /**
+   * Alignement horizontal du texte.
+   */
+    align?: 'left' | 'center' | 'right' | 'justify';
+
+    /**
+   * Permet d'ajouter des styles supplÃ©mentaires.
+   */
+    style?: StyleProp<TextStyle>;
+
+}
+
+/**
+ * AppText
+ *
+ * Composant centralisÃ© pour afficher tous les textes
+ * de l'application StockManager.
+ *
+ * Il utilise automatiquement :
+ * - La typographie dÃ©finie dans theme/typography.ts
+ * - Les couleurs dÃ©finies dans theme/colors.ts
+ * - La police Inter
+ */
+export function AppText({
+    children,
+    variant = 'bodyMd',
+    color = 'text',
+    align = 'left',
+    style,
+    ...rest
+}: AppTextProps) {
+    return (
+        <Text
+            {...rest}
+            style={[
+                {
+                    ...typography[variant],
+                    fontFamily: 'Inter',
+                    color: colors[color],
+                    textAlign: align,
+                },
+                style,
+            ]}
+        >
+            {children}
+        </Text>
+    );
+}
+
+--- src/components/ui/AppButton.tsx ---
+import React from "react";
+import { Pressable, ActivityIndicator, ViewStyle, StyleProp } from "react-native";
+import { colors } from "../../theme";
+import { radius } from "../../theme";
+import { AppText } from "./AppText";
+
+//variantes disponibles pour les boutons
+
+type ButtonVariant = 'primary' | 'secondary' | 'danger';
+
+//tailles disponibles
+type ButtonSize = 'small' | 'medium' | 'large';
+
+interface AppButtonProps {
+    children: React.ReactNode;
+
+    //fonction executee lors du clic
+    onPress: () => void;
+
+    //Apparence du bouton
+    variant?: ButtonVariant;
+
+    //taille du bouton
+    size?: ButtonSize;
+
+    //desactive les interactions
+    disabled?: boolean;
+
+    //affiche un indicateur de chargement
+    loading?: boolean;
+
+    //occupe toute la largeur disponible
+    fullWidth?: boolean;
+
+    //style supplementaire
+    style?: StyleProp<ViewStyle>;
+}
+
+/**
+ * AppButton
+ *
+ * Composant rÃ©utilisable pour toutes les actions
+ * de l'application StockManager.
+ */
+export function AppButton({
+    children,
+    onPress,
+    variant = 'primary',
+    size = 'large',
+    disabled = false,
+    loading = false,
+    fullWidth = false,
+    style,
+}: AppButtonProps) {
+    /**
+   * Couleurs selon la variante.
+   */
+    const variantStyles = {
+    primary: {
+        backgroundColor: colors.secondary,
+        borderColor: colors.secondary,
+        textColor: 'textInverse' as const,
+    },
+    secondary: {
+        backgroundColor: colors.surface,
+        borderColor: colors.border,
+        textColor: 'primary' as const,
+    },
+    danger: {
+        backgroundColor: colors.danger,
+        borderColor: colors.danger,
+        textColor: 'textInverse' as const,
+    },
+    };
+
+    /**
+   * Dimensions selon la taille.
+   */
+    const sizeStyles = {
+    small: {
+        height: 44,
+        paddingHorizontal: 12,
+    },
+    medium: {
+        height: 44,
+        paddingHorizontal: 16,
+    },
+    large: {
+        height: 48,
+        paddingHorizontal: 20,
+    },
+    };
+
+    const currentVariant = variantStyles[variant];
+    const currentSize = sizeStyles[size];
+
+    const isDisabled = disabled || loading;
+
+    return (
+    <Pressable
+        onPress={onPress}
+        disabled={isDisabled}
+        accessibilityRole="button"
+        accessibilityState={{ disabled: isDisabled, busy: loading }}
+        style={({ pressed }) => [
+        {
+        height: currentSize.height,
+        paddingHorizontal: currentSize.paddingHorizontal,
+        backgroundColor:
+            pressed && variant === 'primary'
+            ? colors.primary
+            : currentVariant.backgroundColor,
+        borderWidth: variant === 'secondary' ? 1 : 0,
+        borderColor: currentVariant.borderColor,
+        borderRadius: radius.md,
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexDirection: 'row',
+        opacity: isDisabled ? 0.5 : 1,
+        width: fullWidth ? '100%' : undefined,
+        },
+        style,
+        ]}
+    >
+    {loading ? (
+        <ActivityIndicator
+            color={colors[currentVariant.textColor]}
+            size="small"
+        />
+    ) : (
+        <AppText
+        variant="labelLg"
+        color={currentVariant.textColor}
+        >
+            {children}
+        </AppText>
+        )}
+    </Pressable>
+    );
+}
+
+--- src/components/ui/AppCard.tsx ---
+
+import React from 'react';
+import {
+  View,
+  ViewProps,
+  StyleProp,
+  ViewStyle,
+} from 'react-native';
+
+import { colors } from '../../theme/colors';
+import { spacing } from '../../theme/spacing';
+import { radius } from '../../theme/radius';
+
+/**
+ * Apparences disponibles pour une carte.
+ */
+type CardVariant = 'default' | 'outlined' | 'flat';
+
+interface AppCardProps extends ViewProps {
+  children: React.ReactNode;
+
+  /**
+   * Espacement intÃ©rieur de la carte.
+   */
+  padding?: keyof typeof spacing;
+
+  /**
+   * Apparence de la carte.
+   */
+  variant?: CardVariant;
+
+  /**
+   * Permet de personnaliser le style.
+   */
+  style?: StyleProp<ViewStyle>;
+}
+
+/**
+ * AppCard
+ *
+ * Conteneur rÃ©utilisable de StockManager.
+ *
+ * Utilisation :
+ * - Statistiques
+ * - Produits
+ * - Informations
+ * - Alertes
+ */
+export function AppCard({
+  children,
+  padding = 'lg',
+  variant = 'default',
+  style,
+  ...rest
+}: AppCardProps) {
+  /**
+   * Styles selon la variante.
+   */
+  const variantStyles = {
+    default: {
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+      shadowColor: colors.primary,
+      shadowOffset: {
+        width: 0,
+        height: 2,
+      },
+      shadowOpacity: 0.06,
+      shadowRadius: 8,
+      elevation: 2,
+    },
+
+    outlined: {
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+
+    flat: {
+      backgroundColor: colors.background,
+      borderWidth: 0,
+    },
+  };
+
+  return (
+    <View
+      {...rest}
+      style={[
+        {
+          padding: spacing[padding],
+          borderRadius: radius.lg,
+          overflow: 'hidden',
+        },
+        variantStyles[variant],
+        style,
+      ]}
+    >
+      {children}
+    </View>
+  );
+}
+
+--- src/components/ui/AppInput.tsx ---
+
+import React, { useState } from 'react';
+
+import {
+  View,
+  TextInput,
+  TextInputProps,
+  StyleProp,
+  ViewStyle,
+  TextStyle,
+} from 'react-native';
+
+import { colors } from '../../theme/colors';
+import { radius } from '../../theme/radius';
+import { spacing } from '../../theme/spacing';
+import { AppText } from './AppText';
+
+/**
+ * Props personnalisÃ©es de AppInput.
+ *
+ * Nous conservons les propriÃ©tÃ©s natives de TextInput
+ * de React Native.
+ */
+interface AppInputProps extends Omit<TextInputProps, 'style'> {
+  /**
+   * Label affichÃ© au-dessus du champ.
+   */
+  label?: string;
+
+  /**
+   * Message d'erreur affichÃ© sous le champ.
+   */
+  error?: string;
+
+  /**
+   * Texte d'aide affichÃ© sous le champ.
+   */
+  helperText?: string;
+
+  /**
+   * Style du conteneur principal.
+   */
+  containerStyle?: StyleProp<ViewStyle>;
+
+  /**
+   * Style personnalisÃ© du champ.
+   */
+  inputStyle?: StyleProp<TextStyle>;
+}
+
+/**
+ * AppInput
+ *
+ * Champ de saisie rÃ©utilisable de StockManager.
+ *
+ * FonctionnalitÃ©s :
+ * - Label
+ * - Placeholder
+ * - Gestion du focus
+ * - Gestion des erreurs
+ * - Texte d'aide
+ * - Champs sÃ©curisÃ©s
+ * - Personnalisation des styles
+ */
+export function AppInput({
+  label,
+  error,
+  helperText,
+  containerStyle,
+  inputStyle,
+  editable = true,
+  onFocus,
+  onBlur,
+  placeholderTextColor = colors.textSecondary,
+  ...rest
+}: AppInputProps) {
+  /**
+   * Permet de savoir si le champ est actuellement actif.
+   */
+  const [isFocused, setIsFocused] = useState(false);
+
+  /**
+   * DÃ©termine la couleur de la bordure.
+   *
+   * PrioritÃ© :
+   * 1. Erreur
+   * 2. Focus
+   * 3. Ã‰tat normal
+   */
+  const borderColor = error
+    ? colors.danger
+    : isFocused
+      ? colors.secondary
+      : colors.border;
+
+  return (
+    <View
+      style={[
+        {
+          width: '100%',
+          gap: spacing.sm,
+        },
+        containerStyle,
+      ]}
+    >
+      {/* Label du champ */}
+      {label && (
+        <AppText variant="labelMd" color="text">
+          {label}
+        </AppText>
+      )}
+
+      {/* Champ de saisie */}
+      <TextInput
+        {...rest}
+        editable={editable}
+        placeholderTextColor={placeholderTextColor}
+        onFocus={(event) => {
+          setIsFocused(true);
+          onFocus?.(event);
+        }}
+        onBlur={(event) => {
+          setIsFocused(false);
+          onBlur?.(event);
+        }}
+        style={[
+          {
+            height: 48,
+            backgroundColor: colors.surface,
+            borderWidth: 1,
+            borderColor,
+            borderRadius: 10,
+            paddingHorizontal: spacing.md,
+            color: colors.text,
+            fontSize: 14,
+            fontFamily: 'Inter',
+            opacity: editable ? 1 : 0.5,
+          },
+          inputStyle,
+        ]}
+      />
+
+      {/* Message d'erreur */}
+      {error ? (
+        <AppText variant="bodySm" color="danger">
+          {error}
+        </AppText>
+      ) : helperText ? (
+        <AppText variant="bodySm" color="textSecondary">
+          {helperText}
+        </AppText>
+      ) : null}
+    </View>
+  );
+}
+
+--- src/components/ui/index.tsx ---
+
+export { AppText } from './AppText';
+export { AppButton } from './AppButton';
+export { AppCard } from './AppCard';
+export { AppInput } from './AppInput';
+PS A:\StockManager> # 11. Imports NativeWind
+PS A:\StockManager> Write-Host "`n[11] UTILISATION NATIVEWIND" -ForegroundColor Yellow
+
+[11] UTILISATION NATIVEWIND
+PS A:\StockManager> Get-ChildItem -Path . -Recurse -File -Include *.tsx,*.ts,*.js,*.jsx |
+Where-Object { $_.FullName -notmatch "node_modules|\.git" } |
+Select-String -Pattern "className=|@tailwind|nativewind" |
+Select-Object Path, LineNumber, Line
+
+Path                                LineNumber Line
+----                                ---------- ----
+A:\StockManager\App.tsx                      9     <View className="flex-1 bg-background items-center justify-center px-6">
+A:\StockManager\App.tsx                     11       <View className="w-full rounded-2xl bg-white p-6 shadow-lg">
+A:\StockManager\App.tsx                     13         <Text className="text-3xl font-bold text-brand-forest">
+A:\StockManager\App.tsx                     17         <Text className="mt-2 text-base text-gray-500">
+A:\StockManager\App.tsx                     21         <View className="mt-8 rounded-xl bg-brand-light p-4">
+A:\StockManager\App.tsx                     22           <Text className="text-lg font-semibold text-brand-forest">
+A:\StockManager\App.tsx                     23             NativeWind fonctionne !
+A:\StockManager\App.tsx                     26           <Text className="mt-1 text-sm text-brand-forest">
+A:\StockManager\App.tsx                     32         <Pressable className="mt-6 items-center rounded-xl bg-brand-emerald p-4">
+A:\StockManager\App.tsx                     33           <Text className="font-bold text-white">
+A:\StockManager\babel.config.js              7         jsxImportSource: "nativewind",
+A:\StockManager\babel.config.js              9       "nativewind/babel",
+A:\StockManager\metro.config.js              2 const { withNativeWind } = require("nativewind/metro");
+A:\StockManager\metro.config.js              6 module.exports = withNativeWind(config, {
+A:\StockManager\nativewind-env.d.ts          1 /// <reference types="nativewind/types" />
+A:\StockManager\tailwind.config.js           7   presets: [require("nativewind/preset")],
+
+
+PS A:\StockManager> # 12. Vérification TypeScript
+PS A:\StockManager> Write-Host "`n[12] VERIFICATION TYPESCRIPT" -ForegroundColor Yellow
+
+[12] VERIFICATION TYPESCRIPT
+PS A:\StockManager> if (Test-Path ".\tsconfig.json") {
+    npx tsc --noEmit 2>&1
+} else {
+    Write-Host "tsconfig.json introuvable"
+}
+
+PS A:\StockManager> # 13. Vérification Expo
+PS A:\StockManager> Write-Host "`n[13] VERIFICATION EXPO" -ForegroundColor Yellow
+
+[13] VERIFICATION EXPO
+PS A:\StockManager> npx expo install --check 2>&1
+
+PS A:\StockManager> # 14. Résumé
+PS A:\StockManager> Write-Host "`n========================================" -ForegroundColor Cyan
+
+========================================
+PS A:\StockManager> Write-Host "       FIN DE L'AUDIT"
+       FIN DE L'AUDIT
+PS A:\StockManager> Write-Host "========================================" -ForegroundColor Cyan
+========================================
+PS A:\StockManager> Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261123153703
+**********************
