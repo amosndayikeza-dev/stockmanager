@@ -13,17 +13,10 @@ export default function DashboardHeader() {
 
       <View className="flex-1 gap-1">
 
-        <AppText variant="labelMd" color="primary">
-          GREENLEAF MARKET · DOWNTOWN
-        </AppText>
-
         <AppText variant="headlineLg">
-          Welcome back, Alex
+          Welcome back
         </AppText>
-
-        <AppText variant="bodySm" color="textSecondary">
-          Thursday, Oct 24 · Morning Shift
-        </AppText>
+        
 
       </View>
 

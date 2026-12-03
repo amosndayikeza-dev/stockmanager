@@ -1,114 +1,87 @@
+import React from 'react';
+import { View, ScrollView } from 'react-native';
+import { AppText } from '../../../components/ui';
+import { DailyTrend } from '../../../api/dashboard.api';
 
-import { View } from 'react-native';
+interface Props {
+  weeklyTrend?: DailyTrend[];
+}
 
-import { TrendingUp } from 'lucide-react-native';
+export default function StockFlowCard({ weeklyTrend }: Props) {
+  // Si pas de données, on met 7 jours vides
+  const days = weeklyTrend && weeklyTrend.length > 0 ? weeklyTrend : [];
 
-import {
-  AppText,
-  AppCard,
-} from '../../../components/ui';
+  const maxValue = Math.max(
+    1,
+    ...days.map((d) => Math.max(d.totalIn, d.totalOut))
+  );
 
-import { colors } from '../../../theme/colors';
-
-const weeklyData = [35, 55, 42, 75, 60, 90, 70];
-
-const weekDays = [
-  'Mon',
-  'Tue',
-  'Wed',
-  'Thu',
-  'Fri',
-  'Sat',
-  'Sun',
-];
-
-export default function StockFlowCard() {
   return (
-    <View className="gap-4">
+    <View className="gap-3">
+      <AppText variant="titleMd" color="primary">
+        Weekly Stock Flow
+      </AppText>
 
-      {/* Section Header */}
-      <View className="flex-row items-center justify-between">
-
-        <AppText variant="titleMd">
-          Weekly Stock Flow
-        </AppText>
-
-        <View className="flex-row items-center gap-1">
-
-          <TrendingUp
-            size={15}
-            color={colors.success}
-          />
-
-          <AppText variant="labelMd" color="success">
-            +18%
-          </AppText>
-
-        </View>
-
-      </View>
-
-      <AppCard padding="lg">
-
-        {/* Statistics */}
-        <View className="gap-1">
-
-          <AppText variant="bodySm" color="textSecondary">
-            Restock velocity
-          </AppText>
-
-          <AppText variant="headlineLg" color="primary">
-            +18%
-          </AppText>
-
-          <AppText variant="bodySm" color="textSecondary">
-            Compared with the previous week
-          </AppText>
-
-        </View>
-
-        {/* Weekly Chart */}
-        <View className="mt-6 h-32 flex-row items-end justify-around gap-2">
-
-          {weeklyData.map((height, index) => (
-            <View
-              key={index}
-              className="h-full flex-1 items-center justify-end"
-            >
-
-              <View
-                className="w-2/3 rounded-t-md"
-                style={{
-                  height: `${height}%`,
-                  backgroundColor:
-                    index === 5
-                      ? colors.secondary
-                      : colors.lightGreen,
-                }}
-              />
-
-            </View>
-          ))}
-
-        </View>
-
-        {/* Week Days */}
-        <View className="mt-3 flex-row justify-around">
-
-          {weekDays.map((day) => (
-            <AppText
-              key={day}
-              variant="labelSm"
-              color="textSecondary"
-            >
-              {day}
+      <View
+        className="bg-white rounded-[14px] p-4 border border-[#E5E7EB]"
+        style={{
+          shadowColor: '#14532D',
+          shadowOffset: { width: 0, height: 2 },
+          shadowOpacity: 0.06,
+          shadowRadius: 8,
+          elevation: 2,
+        }}
+      >
+        {days.length === 0 ? (
+          <View className="py-8 items-center">
+            <AppText variant="bodySm" color="textSecondary">
+              No movement this week.
             </AppText>
-          ))}
+          </View>
+        ) : (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+            <View className="flex-row items-end gap-3 h-[140px] pt-4">
+              {days.map((day, index) => {
+                const inHeight = (day.totalIn / maxValue) * 100;
+                const outHeight = (day.totalOut / maxValue) * 100;
+                const dayLabel = day.date.split('-').slice(1).join('/'); // "MM/DD"
 
+                return (
+                  <View key={index} className="items-center justify-end h-full w-[40px]">
+                    <View className="flex-row items-end gap-1 h-[100px] mb-2">
+                      {/* IN bar */}
+                      <View
+                        className="w-3 rounded-t bg-[#D1FAE5]"
+                        style={{ height: Math.max(4, inHeight) }}
+                      />
+                      {/* OUT bar */}
+                      <View
+                        className="w-3 rounded-t bg-[#FEE2E2]"
+                        style={{ height: Math.max(4, outHeight) }}
+                      />
+                    </View>
+                    <AppText variant="labelSm" color="textSecondary">
+                      {dayLabel}
+                    </AppText>
+                  </View>
+                );
+              })}
+            </View>
+          </ScrollView>
+        )}
+
+        {/* Légende */}
+        <View className="flex-row gap-4 mt-4 pt-4 border-t border-[#F1F5F0]">
+          <View className="flex-row items-center gap-2">
+            <View className="h-3 w-3 rounded-sm bg-[#D1FAE5] border border-[#16A34A]" />
+            <AppText variant="labelSm" color="textSecondary">IN</AppText>
+          </View>
+          <View className="flex-row items-center gap-2">
+            <View className="h-3 w-3 rounded-sm bg-[#FEE2E2] border border-[#DC2626]" />
+            <AppText variant="labelSm" color="textSecondary">OUT</AppText>
+          </View>
         </View>
-
-      </AppCard>
-
+      </View>
     </View>
   );
 }

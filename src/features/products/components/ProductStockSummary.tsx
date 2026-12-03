@@ -114,7 +114,7 @@ export default function ProductStockSummary({
           </AppText>
 
           <AppText variant="headlineSm">
-            ${product.purchasePrice.toFixed(2)}
+            {product.purchasePrice.toFixed(2)} FBU
           </AppText>
         </View>
 
@@ -124,7 +124,7 @@ export default function ProductStockSummary({
           </AppText>
 
           <AppText variant="headlineSm" color="primary">
-            ${product.sellingPrice.toFixed(2)}
+            {product.sellingPrice.toFixed(2)} FBU
           </AppText>
         </View>
       </View>

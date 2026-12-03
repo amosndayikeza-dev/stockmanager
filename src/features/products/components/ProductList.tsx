@@ -9,6 +9,7 @@ interface Props {
   onProductPress: (product: Product) => void;
   onClearFilters: () => void;
   ListHeaderComponent?: React.ReactElement;
+  refreshControl?: React.ReactElement;
 }
 
 export default function ProductList({
@@ -16,6 +17,7 @@ export default function ProductList({
   onProductPress,
   onClearFilters,
   ListHeaderComponent,
+  refreshControl,
 }: Props) {
   const renderItem: ListRenderItem<Product> = ({ item }) => (
     <ProductCard product={item} onPress={() => onProductPress(item)} />
@@ -30,6 +32,7 @@ export default function ProductList({
       ListEmptyComponent={<ProductsEmptyState onClearFilters={onClearFilters} />}
       contentContainerStyle={{ paddingBottom: 100, gap: 12 }} // padding pour le FAB
       showsVerticalScrollIndicator={false}
+      refreshControl={refreshControl}
     />
   );
 }

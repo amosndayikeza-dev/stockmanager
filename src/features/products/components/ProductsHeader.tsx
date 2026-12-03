@@ -17,7 +17,7 @@ export default function ProductsHeader({ onScanPress, onHistoryPress }: Props) {
       </View>
       
       <View className="flex-row gap-3">
-        {/* ✅ Bouton Historique */}
+        {/*  Bouton Historique */}
         <Pressable 
           onPress={onHistoryPress} 
           className="h-10 w-10 bg-white rounded-full items-center justify-center border border-[#E5E7EB]"

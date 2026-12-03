@@ -57,7 +57,7 @@ export default function ProductCard({ product, onPress }: Props) {
 
         <View className="flex-row justify-between items-center">
           <AppText variant="titleSm" color="primary" style={{ fontVariant: ['tabular-nums'] }}>
-            ${product.sellingPrice.toFixed(2)}
+            {product.sellingPrice.toFixed(2)} FBU
           </AppText>
           <AppText variant="bodySm" color="textSecondary">
             Qty: <AppText variant="titleSm" style={{ fontVariant: ['tabular-nums'] }}>{product.quantity}</AppText> {product.unit}

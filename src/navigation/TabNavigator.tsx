@@ -1,4 +1,6 @@
+import { useCallback } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { useFocusEffect } from '@react-navigation/native';
 import {
   LayoutDashboard,
   Package,
@@ -14,10 +16,20 @@ import AlertsScreen from '../features/alerts/screens/AlertScreen';
 import SettingsScreen from '../features/settings/screens/SettingScreen';
 
 import { colors } from '../theme/colors';
+import { useAlertsStore } from '../features/alerts/store/alerts.store';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
 export default function TabNavigator() {
+  const alertCount = useAlertsStore((s) => s.count);
+  const fetchCount = useAlertsStore((s) => s.fetchCount);
+
+  useFocusEffect(
+    useCallback(() => {
+      fetchCount();
+    }, [fetchCount])
+  );
+
   return (
     <Tab.Navigator
       initialRouteName="Dashboard"
@@ -58,8 +70,6 @@ export default function TabNavigator() {
             <Package color={color} size={size} />
           ),
         }}
-        // ✅ C'est ici que la magie opère : 
-        // On force le retour à la liste si on clique sur l'onglet
         listeners={({ navigation }) => ({
           tabPress: () => {
             navigation.navigate('Products', { screen: 'ProductsList' });
@@ -72,9 +82,13 @@ export default function TabNavigator() {
         component={AlertsScreen}
         options={{
           tabBarLabel: 'Alerts',
-          tabBarIcon: ({ color, size }) => (
-            <Bell color={color} size={size} />
-          ),
+          tabBarIcon: ({ color, size }) => <Bell color={color} size={size} />,
+          tabBarBadge: alertCount > 0 ? alertCount : undefined,
+          tabBarBadgeStyle: {
+            backgroundColor: '#DC2626',
+            color: '#FFFFFF',
+            fontSize: 10,
+          },
         }}
       />
 

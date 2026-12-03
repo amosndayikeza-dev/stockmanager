@@ -31,8 +31,8 @@ export default function ProductDetailsScreen({ navigation, route }: ProductDetai
           text: 'Delete',
           style: 'destructive',
           onPress: () => {
-            removeProduct(productId); // ✅ Supprime du store Zustand
-            navigation.goBack();      // ✅ Retourne à la liste
+            removeProduct(productId); 
+            navigation.goBack();      
           },
         },
       ]

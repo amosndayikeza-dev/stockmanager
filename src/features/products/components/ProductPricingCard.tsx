@@ -50,7 +50,7 @@ export default function ProductPricingCard({
 
       <View className="gap-5">
         <ProductFormField
-          label="Purchase Price ($)"
+          label="Purchase Price (FBU)"
           value={purchasePrice}
           onChangeText={onPurchaseChange}
           placeholder="0.00"
@@ -58,7 +58,7 @@ export default function ProductPricingCard({
         />
 
         <ProductFormField
-          label="Selling Price ($)"
+          label="Selling Price (FBU)"
           value={sellingPrice}
           onChangeText={onSellingChange}
           placeholder="0.00"
